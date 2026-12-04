@@ -1,0 +1,38 @@
+name: Build Forge APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack project
+        run: |
+          ls -la
+          unzip -o "$(ls forge-android*.zip | head -1)" -d src
+          ls -R src | head -40
+      - name: Tools
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> $GITHUB_ENV
+          GV=$(cat src/gradle-version.txt 2>/dev/null || echo 8.11.1)
+          curl -fsSL -o gradle.zip https://services.gradle.org/distributions/gradle-$GV-bin.zip
+          unzip -q gradle.zip -d $HOME
+          echo "$HOME/gradle-$GV/bin" >> $GITHUB_PATH
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null || true
+      - name: Bundle 3D engine files into the app
+        run: |
+          cd src/app/src/main/assets
+          curl -fL -o three.min.js https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
+          curl -fL -o OrbitControls.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js
+          curl -fL -o GLTFLoader.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js
+      - name: Build APK
+        run: |
+          cd src
+          java -version
+          gradle assembleDebug --no-daemon --stacktrace
+          cp app/build/outputs/apk/debug/app-debug.apk ../Forge.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Forge-APK
+          path: Forge.apk
