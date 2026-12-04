@@ -10,28 +10,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Build
         run: |
           set -o pipefail
-          {
-            unzip -o "$(ls forge-android*.zip | head -1)" -d src
-            export JAVA_HOME=$JAVA_HOME_21_X64
-            GV=$(cat src/gradle-version.txt 2>/dev/null || echo 8.11.1)
-            curl -fsSL -o gradle.zip https://services.gradle.org/distributions/gradle-$GV-bin.zip
-            unzip -q gradle.zip -d $HOME
-            yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null || true
-            cd src/app/src/main/assets
-            curl -fL -o three.min.js https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
-            curl -fL -o OrbitControls.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js
-            curl -fL -o GLTFLoader.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js
-            cd ../../../..
-            $HOME/gradle-$GV/bin/gradle assembleDebug --no-daemon --stacktrace
-            cp app/build/outputs/apk/debug/app-debug.apk ../Forge.apk
-          } 2>&1 | tee build-log.txt
+          Z=$(for f in forge-android*.zip; do echo "$(git log -1 --format=%ct -- "$f") $f"; done | sort -n | tail -1 | cut -d' ' -f2-)
+          echo "Using: $Z" | tee build-log.txt
+          unzip -o "$Z" -d src 2>&1 | tee -a build-log.txt
+          bash src/ci.sh 2>&1 | tee -a build-log.txt
       - name: Save log for Claude
         if: always()
         run: |
-          grep -E "^e: |What went wrong|Could not|error:" build-log.txt | head -20 | while read -r l; do echo "::error::$l"; done
           mkdir /tmp/log && cp build-log.txt /tmp/log/ && cd /tmp/log
           git init -q && git checkout -q -b build-log
           git -c user.name=bot -c user.email=bot@example.com add build-log.txt
