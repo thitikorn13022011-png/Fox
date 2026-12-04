@@ -1,0 +1,96 @@
+Using: forge-android (2).zip
+Archive:  forge-android (2).zip
+  inflating: src/build.gradle        
+  inflating: src/ci.sh               
+  inflating: src/gradle.properties   
+  inflating: src/settings.gradle     
+  inflating: src/app/build.gradle    
+  inflating: src/app/src/main/AndroidManifest.xml  
+  inflating: src/app/src/main/java/com/forge/app/MainActivity.kt  
+  inflating: src/app/src/main/java/com/forge/app/AiServer.kt  
+  inflating: src/app/src/main/assets/model-forge.html  
+  inflating: src/app/src/main/assets/manifest.json  
+  inflating: src/app/src/main/assets/icon-192.png  
+  inflating: src/app/src/main/assets/icon-maskable.png  
+  inflating: src/app/src/main/assets/icon-512.png  
+  inflating: src/app/src/main/res/mipmap-xxhdpi/ic_launcher.png  
+  inflating: src/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png  
+  inflating: src/app/src/main/res/mipmap-xhdpi/ic_launcher.png  
+yes: standard output: Broken pipe
+
+########## ATTEMPT A: gradle 8.13, AGP 8.13.0, litertlm latest.release, r8 bundled
+
+Welcome to Gradle 8.13!
+
+Here are the highlights of this release:
+ - Daemon JVM auto-provisioning
+ - Enhancements for Scala plugin and JUnit testing
+ - Improvements for build authors and plugin developers
+
+For more details see https://docs.gradle.org/8.13/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:checkDebugAarMetadata
+> Task :app:processDebugNavigationResources
+> Task :app:generateDebugResValues
+> Task :app:compileDebugNavigationResources
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:mergeDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:parseDebugLocalResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:javaPreCompileDebug
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:desugarDebugFileDependencies
+> Task :app:compressDebugAssets
+> Task :app:mergeDebugJniLibFolders
+> Task :app:processDebugManifestForPackage
+> Task :app:checkDebugDuplicateClasses
+> Task :app:processDebugResources
+> Task :app:mergeExtDexDebug
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugNativeLibs
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libLiteRt.so, libLiteRtClGlAccelerator.so, liblitert_jni.so, liblitertlm_jni.so. Run with --info option to learn more.
+
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/Fox/Fox/src/app/src/main/java/com/forge/app/MainActivity.kt:30:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Fox/Fox/src/app/src/main/java/com/forge/app/MainActivity.kt:31:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
+
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:processDebugJavaRes
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugJavaResource
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+
+[Incubating] Problems report is available at: file:///home/runner/work/Fox/Fox/src/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 25s
+37 actionable tasks: 37 executed
+########## SUCCESS with attempt A
